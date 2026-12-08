@@ -1,0 +1,63 @@
+{% extends '/include/layout.html' %}
+
+{% block content %}
+
+<div class="container">
+
+    <h2>Time Slots</h2>
+
+    <table style ="border: 1;" cellpadding="5" cellspacing="5">
+        <tr>
+            <th>Time Slot ID</th>
+            <th>Day</th>
+            <th>Start Hour</th>
+            <th>Start Minute</th>
+            <th>End Hour</th>
+            <th>End Minute</th>
+        </tr>
+        {% for row in data %}
+        <tr>
+            {% for d in row %}
+            <td>{{d}}</td>
+            {% endfor %}
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h2>Add Time Slot</h2>
+
+    <form action="/newtimeslot" method="POST">
+        <p>Time Slot ID: <input type="text" name="time_slot_id" required /></p>
+        <p>Day: <input type="text" name="day" required /></p>
+        <p>Start Hour: <input type="text" name="start_hr" required /></p>
+        <p>Start Minute: <input type="text" name="start_min" required /></p>
+        <p>End Hour: <input type="text" name="end_hr" required /></p>
+        <p>End Minute: <input type="text" name="end_min" required /></p>
+        <p><input type="submit" value="Add Time Slot" /></p>
+    </form>
+
+    <h2>Update Time Slot</h2>
+
+    <form action="/updatetimeslot" method="POST">
+        <p>Time Slot ID: <input type="text" name="time_slot_id" required /></p>
+        <p>Day: <input type="text" name="day" required /></p>
+        <p>Start Hour: <input type="text" name="start_hr" required /></p>
+        <p>Start Minute: <input type="text" name="start_min" required /></p>
+        <p>New End Hour: <input type="text" name="end_hr" required /></p>
+        <p>New End Minute: <input type="text" name="end_min" required /></p>
+        <p><input type="submit" value="Update Time Slot" /></p>
+    </form>
+
+    <h2>Delete Time Slot</h2>
+
+    <form action="/deletetimeslot" method="POST">
+        <p>Time Slot ID: <input type="text" name="time_slot_id" required /></p>
+        <p>Day: <input type="text" name="day" required /></p>
+        <p>Start Hour: <input type="text" name="start_hr" required /></p>
+        <p>Start Minute: <input type="text" name="start_min" required /></p>
+        <p><input type="submit" value="Delete Time Slot" /></p>
+    </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends '/include/layout.html' %}
+
+{% block content %}
+
+<div class="container">
+
+    <h2>Classrooms</h2>
+
+    <table style ="border: 1;" cellpadding="5" cellspacing="5">
+        <tr><th>Building</th><th>Room Number</th><th>Capacity</th></tr>
+        {% for row in data %}
+        <tr>
+            {% for d in row %}
+            <td>{{d}}</td>
+            {% endfor %}
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h2>Add Classroom</h2>
+
+    <form action="/newclassroom" method="POST">
+        <p>Building: <input type="text" name="building" required /></p>
+        <p>Room Number: <input type="text" name="room_number" required /></p>
+        <p>Capacity: <input type="text" name="capacity" required /></p>
+        <p><input type="submit" value="Add Classroom" /></p>
+    </form>
+
+    <h2>Update Classroom</h2>
+
+    <form action="/updateclassroom" method="POST">
+        <p>Building: <input type="text" name="building" required /></p>
+        <p>Room Number: <input type="text" name="room_number" required /></p>
+        <p>New Capacity: <input type="text" name="capacity" required /></p>
+        <p><input type="submit" value="Update Classroom" /></p>
+    </form>
+
+    <h2>Delete Classroom</h2>
+
+    <form action="/deleteclassroom" method="POST">
+        <p>Building: <input type="text" name="building" required /></p>
+        <p>Room Number: <input type="text" name="room_number" required /></p>
+        <p><input type="submit" value="Delete Classroom" /></p>
+    </form>
+
+</div>
+
+{% endblock %}

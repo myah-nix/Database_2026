@@ -1,0 +1,45 @@
+{% extends '/include/layout.html' %}
+
+{% block content %}
+
+<div class="container">
+
+    <h2>Departments</h2>
+
+    <table style ="border: 1;" cellpadding="5" cellspacing="5">
+        <tr><th>Department Name</th><th>Building</th></tr>
+        {% for row in data %}
+        <tr>
+            {% for d in row %}
+            <td>{{d}}</td>
+            {% endfor %}
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h2>Add Department</h2>
+
+    <form action="/newdepartment" method="POST">
+        <p>Department Name: <input type="text" name="dept_name" required /></p>
+        <p>Building: <input type="text" name="building" required /></p>
+        <p><input type="submit" value="Add Department" /></p>
+    </form>
+
+    <h2>Update Department</h2>
+
+    <form action="/updatedepartment" method="POST">
+        <p>Department Name: <input type="text" name="dept_name" required /></p>
+        <p>New Building: <input type="text" name="building" required /></p>
+        <p><input type="submit" value="Update Department" /></p>
+    </form>
+
+    <h2>Delete Department</h2>
+
+    <form action="/deletedepartment" method="POST">
+        <p>Department Name: <input type="text" name="dept_name" required /></p>
+        <p><input type="submit" value="Delete Department" /></p>
+    </form>
+
+</div>
+
+{% endblock %}
