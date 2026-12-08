@@ -1,0 +1,56 @@
+{% extends 'include/layout.html' %}
+
+{% block content %}
+<div class="container">
+    <h2>Submit or Change a Grade</h2>
+    <p>Choose the appropriate action for a student enrolled in a course section.</p>
+
+    {% if error %}
+        <div class="alert alert-danger" role="alert">{{ error }}</div>
+    {% endif %}
+    {% if success %}
+        <div class="alert alert-success" role="status">{{ success }}</div>
+    {% endif %}
+
+    <form action="/submit-grade" method="POST">
+        <div class="mb-3">
+            <label class="form-label" for="student_id">Student ID</label>
+            <input class="form-control" id="student_id" name="student_id" type="number"
+                   min="1" max="2147483647" step="1" value="{{ form_data.student_id }}" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="course_id">Course ID</label>
+            <input class="form-control" id="course_id" name="course_id" type="text"
+                   maxlength="20" value="{{ form_data.course_id }}" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="section_id">Section ID</label>
+            <input class="form-control" id="section_id" name="section_id" type="text"
+                   maxlength="20" value="{{ form_data.section_id }}" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="semester">Semester</label>
+            <select class="form-select" id="semester" name="semester" required>
+                <option value="">-- Select Semester --</option>
+                {% for semester in ('Spring', 'Fall', 'Summer') %}
+                    <option value="{{ semester }}" {% if form_data.semester == semester %}selected{% endif %}>{{ semester }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="year">Year</label>
+            <input class="form-control" id="year" name="year" type="number"
+                   min="1" max="65535" step="1" value="{{ form_data.year }}" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="grade">Grade</label>
+            <input class="form-control" id="grade" name="grade" type="text"
+                   maxlength="5" value="{{ form_data.grade }}" required>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <button class="btn btn-primary" type="submit" name="action" value="submit">Submit New Grade</button>
+            <button class="btn btn-outline-primary" type="submit" name="action" value="change">Change Existing Grade</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

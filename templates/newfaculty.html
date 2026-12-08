@@ -1,0 +1,27 @@
+{% extends 'include/layout.html' %}
+{% block content %}
+<div class="container">
+    <h2>Add New Faculty</h2>
+    <form action="/newfaculty" method="POST">
+        <p>Instructor ID: <input type="text" name="instructor_id" required /></p>
+        <p>First Name: <input type="text" name="fname" required /></p>
+        <p>Middle Name: <input type="text" name="mname" /></p>
+        <p>Last Name: <input type="text" name="lname" required /></p>
+        <p>Department: 
+        <select name="myDept" required>
+        <option value="">-- Select a Department</option>
+                {% for dept in departments %}
+                    <option value="{{ dept }}">{{ dept }}</option>
+                {% endfor %}
+        </select>
+        </p>
+        <p>Salary: <input type="text" name="salary" required /></p>
+        <p>Email: <input type="email" name="em" required /></p>
+        <p>Street: <input type="text" name="street" /></p>
+        <p>Apartment: <input type="text" name="apt" /></p>
+        <p>Zip Code: <input type="text" name="zip_code" /></p>
+        <p>Date of Birth: <input type="date" name="dob" /></p>
+        <p><input type="submit" value="Submit" /></p>
+    </form>
+</div>
+{% endblock %}

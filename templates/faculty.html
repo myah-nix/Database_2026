@@ -1,0 +1,18 @@
+{% extends '/include/layout.html' %}
+
+{% block content %}
+
+    <div class = "container">
+        <table style ="border: 1;" cellpadding="5" cellspacing="5">
+            <tr><th>ID</th><th>Name</th><th>Department</th><th>Salary</th></tr>	
+            {% for row in data %}
+            <tr>
+                {% for d in row %}
+                <td>{{d}}</td>
+                {% endfor %}
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+{% endblock %}

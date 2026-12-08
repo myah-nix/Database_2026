@@ -1,0 +1,27 @@
+{% extends 'include/layout.html' %}
+{% block content %}
+    <div class="container">
+        <form action="/studentSearch" method="POST">
+            <h2>Student Search:</h2>
+            <p>Name <input type="text" name="q" value="{{ request.form.q or '' }}" /></p>
+            <p>ID <input type="text" name="id" value="{{ request.form.id or '' }}" /></p>
+            <p><input type="submit" value="Submit" /></p>
+        </form>
+
+        {% if data %}
+            <h3>Search Results:</h3>
+            <table style = "border = 2" cellpadding="5" cellspacing="5">
+                <tr><th>ID</th><th>Name</th><th>Department</th><th>tot_cred</th></tr>
+                {% for row in data %}
+                <tr>
+                    {% for d in row %}
+                    <td>{{ d }}</td>
+                    {% endfor %}
+                </tr>
+                {% endfor %}
+            </table>
+        {% elif data is not none %}
+            <p>No students found.</p>
+        {% endif %}
+    </div>
+{% endblock %}

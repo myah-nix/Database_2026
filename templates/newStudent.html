@@ -1,0 +1,88 @@
+{% extends 'include/layout.html' %}
+{% block content %}
+<div class="container">
+    <h2>Add New Student</h2>
+
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+
+    <form action="/newStudent" method="POST">
+        <p>Student ID: <input type="text" name="student_id" required /></p>
+        <p>First Name: <input type="text" name="first_name" required /></p>
+        <p>Last Name: <input type="text" name="last_name" required /></p>
+        <p>Account Balance: <input type="number" step="0.01" name="account_balance" value="0.00" required /></p>
+        <p>Email: <input type="email" name="email" required /></p>
+        <p>Class Year:
+            <select name="class_year" required>
+                <option value="">-- Select Class Year --</option>
+                <option value="Freshman">Freshman</option>
+                <option value="Sophomore">Sophomore</option>
+                <option value="Junior">Junior</option>
+                <option value="Senior">Senior</option>
+            </select>
+        </p>
+        <p>Level:
+            <select name="level" required>
+                <option value="">-- Select Level --</option>
+                <option value="undergrad">Undergrad</option>
+                <option value="grad">Grad</option>
+            </select>
+        </p>
+        <!-- Have  -->
+        <p> Program id:
+        <select name = "program_id" required>
+        <option value =""> -- Selected Program ID ---</option>
+        <option value ="">11173</option>
+        <option value ="">34027</option>
+        <option value ="">53504</option>
+        <option value ="">46443</option>
+        </select>   
+        </p>
+        <p>
+        Advisor Id:
+        <select name = "advisor_id" required>
+        <option value =""> -- Selected advisor ID ---</option>
+        <option value ="">64927 Funky Onky</option>
+        <option value ="">29191 Page Turner</option>
+        </select>  
+        </p>
+        <p>Department:
+            <select name="dept_name" required>
+                <option value="">-- Select Department --</option>
+                {% for dept in departments %}
+                    <option value="{{ dept }}">{{ dept }}</option>
+                {% endfor %}
+            </select>
+        </p>
+
+        <p><input type="submit" value="Add Student" /></p>
+    </form>
+
+    {% if data %}
+        <h3>Updated Student List:</h3>
+        <table border="1" cellpadding="5" cellspacing="5">
+            <tr>
+                <th>Student ID</th>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Account Balance</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Class Year</th>
+                <th>Level</th>
+                <th>Program ID</th>
+                <th>Department</th>
+                <th>Advisor ID</th>
+            </tr>
+            {% for row in data %}
+            <tr>
+                {% for d in row %}
+                <td>{{ d }}</td>
+                {% endfor %}
+            </tr>
+            {% endfor %}
+        </table>
+    {% endif %}
+</div>
+{% endblock %}
