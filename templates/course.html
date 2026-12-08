@@ -1,0 +1,49 @@
+{% extends '/include/layout.html' %}
+
+{% block content %}
+
+<div class="container">
+
+    <h2>Courses</h2>
+
+    <table style ="border: 1;" cellpadding="5" cellspacing="5">
+        <tr><th>CRN</th><th>Title</th><th>Department</th><th>Credits</th></tr>
+        {% for row in data %}
+        <tr>
+            {% for d in row %}
+            <td>{{d}}</td>
+            {% endfor %}
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h2>Add Course</h2>
+
+    <form action="/newcourse" method="POST">
+        <p>CRN: <input type="text" name="CRN" required /></p>
+        <p>Title: <input type="text" name="title" required /></p>
+        <p>Department: <input type="text" name="dept_name" required /></p>
+        <p>Credits: <input type="text" name="credits" required /></p>
+        <p><input type="submit" value="Add Course" /></p>
+    </form>
+
+    <h2>Update Course</h2>
+
+    <form action="/updatecourse" method="POST">
+        <p>CRN: <input type="text" name="CRN" required /></p>
+        <p>New Title: <input type="text" name="title" required /></p>
+        <p>Department: <input type="text" name="dept_name" required /></p>
+        <p>Credits: <input type="text" name="credits" required /></p>
+        <p><input type="submit" value="Update Course" /></p>
+    </form>
+
+    <h2>Delete Course</h2>
+
+    <form action="/deletecourse" method="POST">
+        <p>CRN: <input type="text" name="CRN" required /></p>
+        <p><input type="submit" value="Delete Course" /></p>
+    </form>
+
+</div>
+
+{% endblock %}

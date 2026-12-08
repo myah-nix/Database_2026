@@ -308,6 +308,231 @@ def newFaculty():
     departments = [row[0] for row in cursor.fetchall()]
     cursor.close()
     return render_template('newfaculty.html', departments=departments)
+@app.route('/department')
+def displayDepartment():
+    cursor = mysql.connection.cursor()
+    cursor.execute("CALL read_department()")
+    data = cursor.fetchall()
+    cursor.close()
+    return render_template('department.html', data=data)
+
+
+@app.route('/newdepartment', methods=['POST'])
+def newDepartment():
+    dname = request.form['dept_name']
+    building = request.form['building']
+
+    cursor = mysql.connection.cursor()
+    cursor.execute("CALL create_department(%s, %s)", [dname, building])
+    mysql.connection.commit()
+
+    cursor.execute("SELECT * FROM department")
+    data = cursor.fetchall()
+    cursor.close()
+    return render_template('department.html', data=data)
+
+
+@app.route('/updatedepartment', methods=['POST'])
+def updateDepartment():
+    dname = request.form['dept_name']
+    building = request.form['building']
+
+    cursor = mysql.connection.cursor()
+    cursor.execute("CALL update_department(%s, %s)", [dname, building])
+    mysql.connection.commit()
+
+    cursor.execute("SELECT * FROM department")
+    data = cursor.fetchall()
+    cursor.close()
+    return render_template('department.html', data=data)
+
+
+@app.route('/deletedepartment', methods=['POST'])
+def deleteDepartment():
+    dname = request.form['dept_name']
+
+    cursor = mysql.connection.cursor()
+    cursor.execute("CALL delete_department(%s)", [dname])
+    mysql.connection.commit()
+
+    cursor.execute("SELECT * FROM department")
+    data = cursor.fetchall()
+    cursor.close()
+    return render_template('department.html', data=data)
+
+@app.route('/classroom')
+def displayClassroom():
+    cursor = mysql.connection.cursor()
+    cursor.execute("CALL read_classroom()")
+    data = cursor.fetchall()
+    cursor.close()
+    return render_template('classroom.html', data=data)
+
+
+@app.route('/newclassroom', methods=['POST'])
+def newClassroom():
+    building = request.form['building']
+    room = request.form['room_number']
+    capacity = request.form['capacity']
+
+    cursor = mysql.connection.cursor()
+    cursor.execute("CALL create_classroom(%s, %s, %s)", [building, room, capacity])
+    mysql.connection.commit()
+
+    cursor.execute("SELECT * FROM classroom")
+    data = cursor.fetchall()
+    cursor.close()
+    return render_template('classroom.html', data=data)
+
+
+@app.route('/updateclassroom', methods=['POST'])
+def updateClassroom():
+    building = request.form['building']
+    room = request.form['room_number']
+    capacity = request.form['capacity']
+
+    cursor = mysql.connection.cursor()
+    cursor.execute("CALL update_classroom(%s, %s, %s)", [building, room, capacity])
+    mysql.connection.commit()
+
+    cursor.execute("SELECT * FROM classroom")
+    data = cursor.fetchall()
+    cursor.close()
+    return render_template('classroom.html', data=data)
+
+
+@app.route('/deleteclassroom', methods=['POST'])
+def deleteClassroom():
+    building = request.form['building']
+    room = request.form['room_number']
+
+    cursor = mysql.connection.cursor()
+    cursor.execute("CALL delete_classroom(%s, %s)", [building, room])
+    mysql.connection.commit()
+
+    cursor.execute("SELECT * FROM classroom")
+    data = cursor.fetchall()
+    cursor.close()
+    return render_template('classroom.html', data=data)
+
+@app.route('/course')
+def displayCourse():
+    cursor = mysql.connection.cursor()
+    cursor.execute("CALL read_course()")
+    data = cursor.fetchall()
+    cursor.close()
+    return render_template('course.html', data=data)
+
+
+@app.route('/newcourse', methods=['POST'])
+def newCourse():
+    crn = request.form['CRN']
+    title = request.form['title']
+    dname = request.form['dept_name']
+    credits = request.form['credits']
+
+    cursor = mysql.connection.cursor()
+    cursor.execute("CALL create_course(%s, %s, %s, %s)", [crn, title, dname, credits])
+    mysql.connection.commit()
+
+    cursor.execute("SELECT * FROM course")
+    data = cursor.fetchall()
+    cursor.close()
+    return render_template('course.html', data=data)
+
+
+@app.route('/updatecourse', methods=['POST'])
+def updateCourse():
+    crn = request.form['CRN']
+    title = request.form['title']
+    dname = request.form['dept_name']
+    credits = request.form['credits']
+
+    cursor = mysql.connection.cursor()
+    cursor.execute("CALL update_course(%s, %s, %s, %s)", [crn, title, dname, credits])
+    mysql.connection.commit()
+
+    cursor.execute("SELECT * FROM course")
+    data = cursor.fetchall()
+    cursor.close()
+    return render_template('course.html', data=data)
+
+
+@app.route('/deletecourse', methods=['POST'])
+def deleteCourse():
+    crn = request.form['CRN']
+
+    cursor = mysql.connection.cursor()
+    cursor.execute("CALL delete_course(%s)", [crn])
+    mysql.connection.commit()
+
+    cursor.execute("SELECT * FROM course")
+    data = cursor.fetchall()
+    cursor.close()
+    return render_template('course.html', data=data)
+
+@app.route('/timeslot')
+def displayTimeSlot():
+    cursor = mysql.connection.cursor()
+    cursor.execute("CALL read_time_slot()")
+    data = cursor.fetchall()
+    cursor.close()
+    return render_template('time_slot.html', data=data)
+
+
+@app.route('/newtimeslot', methods=['POST'])
+def newTimeSlot():
+    tid = request.form['time_slot_id']
+    day = request.form['day']
+    shr = request.form['start_hr']
+    smin = request.form['start_min']
+    ehr = request.form['end_hr']
+    emin = request.form['end_min']
+
+    cursor = mysql.connection.cursor()
+    cursor.execute("CALL create_time_slot(%s, %s, %s, %s, %s, %s)", [tid, day, shr, smin, ehr, emin])
+    mysql.connection.commit()
+
+    cursor.execute("SELECT * FROM time_slot")
+    data = cursor.fetchall()
+    cursor.close()
+    return render_template('time_slot.html', data=data)
+
+
+@app.route('/updatetimeslot', methods=['POST'])
+def updateTimeSlot():
+    tid = request.form['time_slot_id']
+    day = request.form['day']
+    shr = request.form['start_hr']
+    smin = request.form['start_min']
+    ehr = request.form['end_hr']
+    emin = request.form['end_min']
+
+    cursor = mysql.connection.cursor()
+    cursor.execute("CALL update_time_slot(%s, %s, %s, %s, %s, %s)", [tid, day, shr, smin, ehr, emin])
+    mysql.connection.commit()
+
+    cursor.execute("SELECT * FROM time_slot")
+    data = cursor.fetchall()
+    cursor.close()
+    return render_template('time_slot.html', data=data)
+
+
+@app.route('/deletetimeslot', methods=['POST'])
+def deleteTimeSlot():
+    tid = request.form['time_slot_id']
+    day = request.form['day']
+    shr = request.form['start_hr']
+    smin = request.form['start_min']
+
+    cursor = mysql.connection.cursor()
+    cursor.execute("CALL delete_time_slot(%s, %s, %s, %s)", [tid, day, shr, smin])
+    mysql.connection.commit()
+
+    cursor.execute("SELECT * FROM time_slot")
+    data = cursor.fetchall()
+    cursor.close()
+    return render_template('time_slot.html', data=data)
 
 if __name__ == "__main__":
     app.run(debug=True, port=5050)
